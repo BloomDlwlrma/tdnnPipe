@@ -1,2 +1,0 @@
-/scr/u/u3651388/smalltest/rept_out/training/test_20260601/20260601180718_mp2int_boys_8_locj_lock_locf_fenemat_sym_aug-CC-pVTZ_osvccsd_1e-4_ep1_tr2_xstd_ystd
-/scr/u/u3651388/smalltest/rept_out/training/test_20260601/20260601180802_mp2int_boys_8_locj_lock_locf_fenemat_sym_aug-CC-pVTZ_osvccsd_1e-4_ep1_tr2_xstd_ystd
