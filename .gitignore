@@ -1,0 +1,9 @@
+./00_sample_ids.sh 
+./01_run_orca2pyscf.sh 
+./02_run_osvmp2.sh 
+./03_run_prepare_des.sh 
+./04_run_osvccsd.sh 
+./05_run_prepare_des_ccsd.sh 
+./06_merge_rept_out.sh 
+./07_ml_training_array.sh 
+./07_ml_training.sh

@@ -1,0 +1,20 @@
+直接用 bash 跑指定步骤（最简单）
+先在 smalltest 目录设统一环境变量，然后只执行你要的脚本。
+示例：只跑第 3 步
+cd /scr/u/u3651388/smalltest
+export UNIVERSE_START=1 UNIVERSE_END=133885 SAMPLE_TARGET=3 SAMPLE_SEED=42 TRAIN_TARGET=ccsd
+bash ./03_run_prepare_des.sh
+
+示例：只跑第 6 和 7 步（前提是前置产物已存在）
+cd /scr/u/u3651388/smalltest
+export UNIVERSE_START=1 UNIVERSE_END=133885 SAMPLE_TARGET=3 SAMPLE_SEED=42 TRAIN_TARGET=ccsd
+bash ./06_merge_rept_out.sh
+bash ./07_ml_training_array.sh
+
+用 sbatch 只提交你要的几步（保留依赖）
+示例：只提交 04 -> 05 -> 06
+cd /scr/u/u3651388/smalltest
+export UNIVERSE_START=1 UNIVERSE_END=133885 SAMPLE_TARGET=3 SAMPLE_SEED=42 TRAIN_TARGET=ccsd
+j4=$(sbatch --parsable --export=UNIVERSE_START,UNIVERSE_END,SAMPLE_TARGET,SAMPLE_SEED,TRAIN_TARGET ./04_run_osvccsd.sh)
+j5=(sbatch−−parsable−−dependency=afterany:{j4} --export=UNIVERSE_START,UNIVERSE_END,SAMPLE_TARGET,SAMPLE_SEED,TRAIN_TARGET ./05_run_prepare_des_ccsd.sh)
+j6=(sbatch−−parsable−−dependency=afterany:{j5} --export=UNIVERSE_START,UNIVERSE_END,SAMPLE_TARGET,SAMPLE_SEED,TRAIN_TARGET ./06_merge_rept_out.sh)
